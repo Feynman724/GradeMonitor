@@ -1,0 +1,31 @@
+# =========================
+# GradeMonitor (C#) ignore
+# =========================
+
+# Build outputs
+**/bin/
+**/obj/
+
+# User-specific / IDE
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+
+# Logs
+*.log
+
+# Publish artifacts (optional)
+**/publish/
+
+# -------------------------
+# Secrets / local config
+# -------------------------
+# 真实配置（包含学号/密码/邮箱授权码），不要上传
+**/appsettings.json
+
+# 允许提交示例配置
+!**/appsettings.example.json
+

@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 提供配置模板；避免在构建/发布时意外把含敏感信息的 appsettings.json 打包出去 -->
+    <None Include="appsettings.example.json" Condition="Exists('appsettings.example.json')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 排除 WPF 项目的文件 -->
+    <Compile Remove="GradeMonitor.Wpf\**" />
+    <EmbeddedResource Remove="GradeMonitor.Wpf\**" />
+    <None Remove="GradeMonitor.Wpf\**" />
+  </ItemGroup>
+
+</Project>
